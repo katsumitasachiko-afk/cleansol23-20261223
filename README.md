@@ -25,7 +25,7 @@ python3 main.py < input.jsonl
 ```
 
 Input: JSONL stream (hello → batches → done) per bars-replay/v1 protocol.  
-Output: JSONL orders per batch (seq, orders[]).
+Output: JSONL replies per batch (`{"type":"reply","seq":<same seq>,"orders":[...]}`).
 
 ## Verification Numbers
 
@@ -40,6 +40,8 @@ Deterministic: PASS (byte-for-byte identical across runs)
 ```
 
 Entry produces valid JSONL replies, flushes stdout each batch, exits cleanly on done. Zero orders on first 13 batches (insufficient history for 12h RS), begins trading at seq 16 (first 4h rebalance after warmup).
+
+Protocol correction verification: first reply was `{"type": "reply", "seq": 0, "orders": []}`; 10 batches from seq 0 completed with buys=0, sells=0, rc=0. The reply includes the required `type: reply` discriminator.
 
 ## License
 

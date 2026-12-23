@@ -1,5 +1,7 @@
 # RESEARCH.md
 
+Protocol correction: batch responses now include the required `type: reply` field; seq-0 synthetic verification confirmed the reply shape.
+
 ## 1. Requirements & Gate (Exact from Brief)
 
 **Competition**: u-luna-dev-clean-hourly-solana-06360413

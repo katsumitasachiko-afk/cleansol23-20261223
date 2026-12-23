@@ -416,7 +416,7 @@ def main():
         
         elif msg_type == "batch" and hello_processed:
             orders = state.process_batch(msg)
-            reply = {"seq": msg["seq"], "orders": orders}
+            reply = {"type": "reply", "seq": msg["seq"], "orders": orders}
             print(json.dumps(reply), flush=True)
         
         elif msg_type == "done":
