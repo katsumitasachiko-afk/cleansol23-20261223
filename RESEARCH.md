@@ -1,6 +1,7 @@
 # RESEARCH.md
 
 Protocol correction: batch responses now include the required `type: reply` field; seq-0 synthetic verification confirmed the reply shape.
+Order protocol correction: every emitted buy and sell now carries numeric `max_slippage_bps: 100`, confirmed across an 80-batch seq-0 mock.
 
 ## 1. Requirements & Gate (Exact from Brief)
 

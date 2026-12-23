@@ -265,6 +265,7 @@ class BotState:
                 orders.append({
                     "symbol": sym,
                     "side": "sell",
+                    "max_slippage_bps": 100,
                     "qty": str(qty),
                     "client_id": f"ts_{self.seq}_{sym}"
                 })
@@ -302,6 +303,7 @@ class BotState:
                 orders.append({
                     "symbol": sym,
                     "side": "buy",
+                    "max_slippage_bps": 100,
                     "notional_quote_units": str(notional_after_fee),
                     "client_id": f"rb_{self.seq}_{sym}"
                 })
@@ -315,6 +317,7 @@ class BotState:
                     orders.append({
                         "symbol": sym,
                         "side": "sell",
+                        "max_slippage_bps": 100,
                         "qty": str(qty_to_sell),
                         "client_id": f"rb_{self.seq}_{sym}"
                     })
@@ -343,6 +346,7 @@ class BotState:
                 orders.append({
                     "symbol": sym,
                     "side": "buy",
+                    "max_slippage_bps": 100,
                     "notional_quote_units": str(notional_after_fee),
                     "client_id": f"mt_{self.seq}_{sym}"
                 })

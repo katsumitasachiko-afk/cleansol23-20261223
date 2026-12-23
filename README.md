@@ -43,6 +43,8 @@ Entry produces valid JSONL replies, flushes stdout each batch, exits cleanly on 
 
 Protocol correction verification: first reply was `{"type": "reply", "seq": 0, "orders": []}`; 10 batches from seq 0 completed with buys=0, sells=0, rc=0. The reply includes the required `type: reply` discriminator.
 
+Order protocol verification: an 80-batch run starting at seq 0 produced first order reply at seq 39; every order included numeric `max_slippage_bps: 100`. Buys: 77; sells: 0; rc=0.
+
 ## License
 
 MIT — see [LICENSE](LICENSE)
